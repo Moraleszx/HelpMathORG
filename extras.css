@@ -1,0 +1,342 @@
+/* =========================================
+   HELPMATH — TECLADO MATEMÁTICO + GRÁFICO INTERATIVO
+   ========================================= */
+
+:root {
+  --hm-bg: #0c1427;
+  --hm-surface: #111a33;
+  --hm-surface-2: #17213f;
+  --hm-border: rgba(255, 255, 255, 0.09);
+  --hm-text: #e2e8ff;
+  --hm-muted: rgba(226, 232, 255, 0.6);
+  --hm-accent: #60a5fa;
+  --hm-accent-2: #818cf8;
+}
+
+/* ---------- TECLADO ---------- */
+
+.mk-bar {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+
+.mk-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--hm-border);
+  background: var(--hm-surface);
+  color: var(--hm-text);
+  font: 600 13px/1 Inter, system-ui, sans-serif;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.mk-toggle:hover,
+.mk-toggle.active {
+  border-color: var(--hm-accent);
+  background: rgba(96, 165, 250, 0.12);
+}
+
+.mk-panel {
+  margin-top: 10px;
+  padding: 10px;
+  border-radius: 16px;
+  border: 1px solid var(--hm-border);
+  background: var(--hm-surface);
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+.mk-tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.mk-tab {
+  flex: 1;
+  padding: 8px 0;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--hm-muted);
+  font: 600 13px/1 Inter, system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.mk-tab.active {
+  background: var(--hm-surface-2);
+  border-color: var(--hm-border);
+  color: var(--hm-text);
+}
+
+.mk-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+}
+
+.mk-grid-calc {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.mk-grid[hidden] {
+  display: none;
+}
+
+.mk-key {
+  min-height: 44px;
+  padding: 0 4px;
+  border-radius: 10px;
+  border: 1px solid var(--hm-border);
+  background: var(--hm-surface-2);
+  color: var(--hm-text);
+  font: 500 16px/1 Inter, system-ui, sans-serif;
+  cursor: pointer;
+  transition: background 0.12s, transform 0.08s;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mk-key:hover {
+  background: #1e2a4f;
+}
+
+.mk-key:active {
+  transform: scale(0.95);
+  background: #26345f;
+}
+
+.mk-key.mk-num {
+  background: #1b2648;
+  font-weight: 600;
+}
+
+.mk-grid-calc .mk-key {
+  font-size: 14px;
+}
+
+.mk-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.mk-controls .mk-key {
+  flex: 1 1 0;
+  min-width: 40px;
+}
+
+.mk-ctrl {
+  background: transparent;
+  color: var(--hm-muted);
+}
+
+.mk-controls .mk-go {
+  flex: 2 1 0;
+  background: linear-gradient(135deg, var(--hm-accent), var(--hm-accent-2));
+  border: none;
+  color: #fff;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.mk-go:hover {
+  filter: brightness(1.08);
+  background: linear-gradient(135deg, var(--hm-accent), var(--hm-accent-2));
+}
+
+@media (max-width: 480px) {
+  .mk-panel { padding: 8px; }
+  .mk-grid, .mk-controls { gap: 5px; }
+  .mk-key { min-height: 46px; font-size: 15px; }
+  .mk-grid .mk-key { font-size: 14px; }
+  .mk-controls .mk-go { flex-basis: 100%; }
+}
+
+/* ---------- GRÁFICO ---------- */
+
+.hm-graph {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.hm-graph-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.hm-gbtn {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--hm-border);
+  background: var(--hm-surface);
+  color: var(--hm-text);
+  font: 600 18px/1 Inter, system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.hm-gbtn:hover {
+  border-color: var(--hm-accent);
+}
+
+.hm-gsep {
+  width: 1px;
+  height: 22px;
+  margin: 0 4px;
+  background: var(--hm-border);
+}
+
+.hm-gchip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--hm-border);
+  background: var(--hm-surface);
+  color: var(--hm-muted);
+  font: 600 12.5px/1 Inter, system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.hm-gchip i,
+.hm-legend-item i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex: none;
+}
+
+.hm-gchip[aria-pressed="true"] {
+  color: var(--hm-text);
+  border-color: rgba(255, 255, 255, 0.28);
+  background: var(--hm-surface-2);
+}
+
+.hm-gchip[aria-pressed="false"] i {
+  opacity: 0.35;
+}
+
+.graph-block,
+.graph-block .graph-container {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.hm-graph-canvas {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  height: 320px;
+  flex: none;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--hm-border);
+  background: var(--hm-bg);
+}
+
+.hm-graph-canvas canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none; /* o dedo controla o gráfico, não a rolagem da página */
+  cursor: crosshair;
+  outline: none;
+}
+
+.hm-graph-canvas canvas:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--hm-accent);
+}
+
+.hm-graph-canvas canvas.hm-grabbing {
+  cursor: grabbing;
+}
+
+.hm-graph-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  transform: translateX(-50%);
+  max-width: calc(100% - 20px);
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(11, 16, 32, 0.85);
+  color: var(--hm-muted);
+  font: 500 11.5px/1.3 Inter, system-ui, sans-serif;
+  text-align: center;
+  pointer-events: none;
+  transition: opacity 0.4s;
+}
+
+.hm-graph-hint.hm-hide {
+  opacity: 0;
+}
+
+.hm-graph-readout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  min-height: 24px;
+  color: var(--hm-text);
+  font: 500 13.5px/1.4 Inter, system-ui, sans-serif;
+}
+
+.hm-graph-readout b {
+  color: var(--hm-muted);
+  font-weight: 600;
+}
+
+.hm-graph-readout .hm-tan {
+  color: #fbbf24;
+  font-weight: 600;
+}
+
+.hm-graph-readout .hm-muted {
+  color: var(--hm-muted);
+}
+
+.hm-graph-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.hm-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--hm-border);
+  background: var(--hm-surface);
+  color: var(--hm-text);
+  font: 500 12.5px/1.2 Inter, system-ui, sans-serif;
+}
+
+button.hm-legend-item {
+  cursor: pointer;
+}
+
+button.hm-legend-item:hover {
+  border-color: rgba(255, 255, 255, 0.28);
+}
