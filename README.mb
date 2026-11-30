@@ -1,1 +1,55 @@
+# HelpMath
 
+## Descrição
+
+O HelpMath é uma plataforma educacional desenvolvida para auxiliar estudantes no aprendizado e na resolução de problemas matemáticos.
+
+A plataforma permite que o próprio usuário insira uma questão ou expressão matemática e receba uma resolução detalhada, apresentada passo a passo, facilitando a compreensão dos procedimentos utilizados para chegar ao resultado.
+
+## Funcionalidades
+
+- **Resolução passo a passo:** demonstração detalhada de cada etapa da resolução.
+- **Representação gráfica:** geração de gráficos para facilitar a visualização matemática.
+- **Identificação de erros comuns:** apresentação de erros frequentes durante a resolução.
+- **Fórmulas matemáticas:** exibição das fórmulas utilizadas e explicação de sua aplicação.
+- **Explicações didáticas:** apresentação dos conceitos de maneira clara e organizada.
+
+## Conteúdos Abordados
+
+- Funções;
+- Limites;
+- Derivadas;
+- Integrais;
+- Outros conteúdos relacionados à matemática.
+
+## Tecnologias Utilizadas
+
+- HTML5: estruturação da aplicação.
+- CSS3: estilização e organização visual da interface.
+- JavaScript: implementação da lógica e das funcionalidades da plataforma.
+
+## Processo de Desenvolvimento
+
+O desenvolvimento do HelpMath teve início com a utilização de Inteligência Artificial como ferramenta de apoio para a criação de um protótipo inicial da plataforma.
+
+A partir de um prompt simples, foi gerada uma estrutura inicial que serviu como base para o projeto. Posteriormente, o código-fonte foi analisado, modificado e aprimorado diretamente no Visual Studio Code (VS Code), permitindo ajustes na interface, na organização dos elementos e na implementação das funcionalidades.
+
+Esse processo possibilitou utilizar a IA como ponto de partida, mantendo a participação ativa no desenvolvimento e na evolução do sistema.
+
+## Prompt Inicial Utilizado
+
+"Crie um protótipo de uma plataforma educacional de matemática, com uma interface moderna e intuitiva, que permita ao usuário inserir problemas matemáticos e visualizar suas resoluções passo a passo. Utilize HTML, CSS e JavaScript."
+
+## Objetivo
+
+O principal objetivo do HelpMath é ir além da apresentação de respostas, proporcionando ao estudante uma compreensão mais profunda dos conceitos e procedimentos matemáticos.
+
+A proposta é transformar a resolução de problemas em uma experiência de aprendizagem, estimulando o raciocínio lógico e a autonomia dos estudantes.
+
+## Considerações Finais
+
+O HelpMath representa uma proposta de integração entre educação e tecnologia, utilizando recursos de desenvolvimento web e inteligência artificial como apoio à construção de uma ferramenta voltada ao aprendizado da matemática.
+ 
+---
+
+Desenvolvido por: André Lucas Freitas de Carvalho e Renan de Melo Morais
