@@ -1,9 +1,4 @@
-/* =========================================
-   HELPMATH — TECLADO MATEMÁTICO NA TELA
-   Insere símbolos e modelos (sen(), lim, ∫...) no campo #expressao,
-   na posição do cursor. No celular, esconde o teclado do sistema
-   enquanto o teclado matemático está aberto.
-   ========================================= */
+
 
 (function () {
   "use strict";
