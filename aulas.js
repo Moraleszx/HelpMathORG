@@ -1,5 +1,3 @@
-
-
 const R = String.raw;
 
 const AULAS = {
@@ -25,12 +23,14 @@ const AULAS = {
         { nome: "Vértice da parábola", formula: R`V = \left(-\frac{b}{2a},\ -\frac{\Delta}{4a}\right)`, nota: R`É o ponto mais baixo (se $a > 0$) ou mais alto (se $a < 0$) do gráfico.` },
         { nome: "Exponencial", formula: R`f(x) = a^x`, nota: R`Com $a > 0$ e $a \ne 1$. Cresce se $a > 1$ e decresce se $0 < a < 1$. Nunca toca o eixo $x$.` },
         { nome: "Logarítmica", formula: R`f(x) = \log_a x`, nota: R`É a inversa da exponencial. Só existe para $x > 0$.` },
+        { nome: "Trigonométrica (seno e cosseno)", formula: R`f(x) = a\,\sen(bx),\quad g(x) = a\,\cos(bx)`, nota: R`Gráfico é uma onda. Amplitude $|a|$: a imagem vai de $-|a|$ a $|a|$. Período $\frac{2\pi}{|b|}$.` },
+        { nome: "Trigonométrica (tangente)", formula: R`f(x) = \tg x = \frac{\sen x}{\cos x}`, nota: R`Não existe onde $\cos x = 0$, ou seja, $x \ne \frac{\pi}{2} + k\pi$. Período $\pi$ e imagem $\mathbb{R}$.` },
       ],
     },
     metodo: {
       titulo: "Como analisar uma função",
       passos: [
-        R`**Identifique o tipo** olhando o maior expoente de $x$ (1 = afim, 2 = quadrática).`,
+        R`**Identifique o tipo** olhando o maior expoente de $x$ (1 = afim, 2 = quadrática) ou se aparece $\sen$, $\cos$ ou $\tg$ (trigonométrica).`,
         R`**Separe os coeficientes** $a$, $b$ e $c$, sempre com o sinal que está na frente.`,
         R`**Ache as raízes** fazendo $f(x) = 0$.`,
         R`**Ache onde corta o eixo y** calculando $f(0)$.`,
@@ -74,17 +74,31 @@ const AULAS = {
         resposta: R`D = [4,\ +\infty)`,
         testar: "f(x) = sqrt(x - 4)",
       },
+      {
+        titulo: "Função trigonométrica",
+        enunciado: R`Encontre a amplitude, o período e a imagem de $f(x) = 3\,\sen(2x)$.`,
+        passos: [
+          { texto: R`Comparamos com $f(x) = a\,\sen(bx)$:`, formula: R`a = 3,\quad b = 2` },
+          { texto: R`A amplitude é o valor de $|a|$:`, formula: R`|a| = 3` },
+          { texto: R`O período é o tamanho de uma onda completa:`, formula: R`P = \frac{2\pi}{|b|} = \frac{2\pi}{2} = \pi` },
+          { texto: R`Como $\sen(2x)$ vai de $-1$ a $1$, multiplicando por 3 a função vai de $-3$ a $3$.` },
+        ],
+        resposta: R`\text{Amplitude } 3,\ \text{período } \pi,\ \text{Im} = [-3,\ 3]`,
+        testar: "f(x) = 3 sen(2x)",
+      },
     ],
     erros: [
       R`Esquecer o sinal do coeficiente: em $x^2 - 5x + 6$, o $b$ é $-5$, não $5$.`,
       R`Errar $-b$ quando $b$ é negativo: se $b = -5$, então $-b = 5$.`,
       R`Achar que $\Delta < 0$ significa "erro": significa apenas que a função **não corta** o eixo $x$.`,
       R`Esquecer as restrições de domínio (raiz de número negativo, divisão por zero, log de número $\le 0$).`,
+      R`Calcular o período como $2\pi \cdot b$: o certo é **dividir**, $\frac{2\pi}{|b|}$.`,
     ],
     exercicios: [
       { enunciado: R`Encontre a raiz de $f(x) = 3x + 9$.`, resposta: R`x = -3`, testar: "f(x) = 3x + 9" },
       { enunciado: R`Encontre as raízes de $f(x) = x^2 - 4$.`, resposta: R`x = -2 \text{ e } x = 2`, testar: "f(x) = x^2 - 4" },
       { enunciado: R`Encontre o vértice de $f(x) = x^2 - 6x + 5$.`, resposta: R`V = (3,\ -4)`, testar: "f(x) = x^2 - 6x + 5" },
+      { enunciado: R`Encontre o período de $f(x) = \cos(4x)$.`, resposta: R`P = \frac{\pi}{2}`, testar: "f(x) = cos(4x)" },
     ],
   },
 
