@@ -1,3 +1,4 @@
+
 """
 HelpMath — motor matemático (SymPy)
 
