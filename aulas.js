@@ -1,10 +1,4 @@
-/* =========================================
-   HELPMATH — AULAS (Funções, Limites, Derivadas, Integrais, Equações)
-   Cada aba vira uma aula: conceito, regras, método passo a passo,
-   exemplos resolvidos, erros comuns e exercícios.
-   Fórmulas entre $...$ (na linha) ou $$...$$ (em destaque) são
-   desenhadas pelo KaTeX.
-   ========================================= */
+
 
 const R = String.raw;
 
