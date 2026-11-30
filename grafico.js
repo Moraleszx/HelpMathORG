@@ -1,10 +1,4 @@
-/* =========================================
-   HELPMATH — GRÁFICO INTERATIVO
-   Zoom (roda do mouse / pinça), arrastar, valor de f(x) ao passar o mouse
-   ou tocar, raízes, máximos/mínimos, reta tangente, f'(x), área da integral
-   e ponto do limite.
-   Uso: HelpMathGrafico.montar(elemento, { texto, assunto })  → true/false
-   ========================================= */
+
 
 (function () {
   "use strict";
